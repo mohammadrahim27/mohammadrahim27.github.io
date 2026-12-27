@@ -2,14 +2,14 @@ import java.io.IOException;
 import java.nio.file.*;
 import java.util.*;
 
-/** Builds the site: turns content/ into pages and writes them to docs/. Run with: java Build.java */
+/** Builds the site: turns content/ into the .html pages next to this file. Run with: java Build.java */
 public class Build {
     record Item(String target, String title, String card) {
         boolean page() { return !target.startsWith("https://"); }
         String href() { return page() ? target + ".html" : target; }
     }
 
-    static final Path OUT = Path.of("docs");
+    static final Path OUT = Path.of(".");
     static final StringBuilder search = new StringBuilder("const PAGES = [\n");
 
     public static void main(String[] args) throws IOException {
@@ -25,16 +25,12 @@ public class Build {
             group.add(new Item(part[0], part[1], part.length > 2 ? part[2] : ""));
         }
 
-        Files.createDirectories(OUT);
-        String template = Files.readString(Path.of("src/page.html"));
+        String template = Files.readString(Path.of("content/page.html"));
         for (var items : menu.values())
             for (Item item : items)
                 if (item.page()) Files.writeString(OUT.resolve(item.href()), page(template, menu, item));
-        for (String name : List.of("styles.css", "main.js", "icon.svg"))
-            Files.copy(Path.of("src", name), OUT.resolve(name), StandardCopyOption.REPLACE_EXISTING);
         Files.writeString(OUT.resolve("pages.js"), search + "];\n");
-        Files.writeString(OUT.resolve(".nojekyll"), "");
-        System.out.println("Built " + OUT.toAbsolutePath());
+        System.out.println("Built the site. Open index.html to see it.");
     }
 
     static String page(String template, Map<String, List<Item>> menu, Item current) throws IOException {
