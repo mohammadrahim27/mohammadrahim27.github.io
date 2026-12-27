@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Steel strength | Mohammad Rahim</title>
+  <meta name="description" content="Given what a steel is made of, how much stress can it take before it stays bent? I compared three models on 312 alloys to find out. The code is on GitHub, in Python with PyTorch and scikit-learn.">
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html" aria-label="Mohammad Rahim, home"><img src="icon.svg" alt="" width="28" height="28"></a>
+  <nav aria-label="Top">
+    <button id="menu" type="button" aria-expanded="false" aria-controls="pages">Menu</button>
+    <button id="find" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Search <kbd>Ctrl K</kbd></button>
+    <a class="boxed" href="index.html">Home</a>
+    <a class="wide" href="https://mach5ai.netlify.app">Mach5</a>
+    <a class="wide" href="https://github.com/mohammadrahim27">GitHub</a>
+    <a class="solid" href="https://www.linkedin.com/in/mohammad-rahim-459752245/">LinkedIn</a>
+  </nav>
+</header>
+<aside id="pages">
+<nav aria-label="Pages">
+<p>About</p>
+<a href="index.html">Overview</a>
+<a href="education.html">Education and skills</a>
+<p>Projects</p>
+<a href="ml-compiler.html">ML compiler</a>
+<a href="verifystack.html">verifystack</a>
+<a href="asteroid-orbit.html">Asteroid orbit</a>
+<a href="steel-strength.html" aria-current="page">Steel strength</a>
+<div>
+<a href="#results">Results</a>
+<a href="#try-it">Try it</a>
+</div>
+<a href="dna-stress.html">DNA and stress</a>
+<p>Links</p>
+<a href="https://github.com/mohammadrahim27">GitHub</a>
+<a href="https://www.linkedin.com/in/mohammad-rahim-459752245/">LinkedIn</a>
+<a href="https://mach5ai.netlify.app">Mach5</a>
+</nav>
+</aside>
+<main>
+<h1>Steel strength</h1>
+<p class="intro">Given what a steel is made of, how much stress can it take before it stays bent? I compared three models on 312 alloys to find out. The code is <a href="https://github.com/mohammadrahim27/Steel-ML-Model">on GitHub</a>, in Python with PyTorch and scikit-learn.</p>
+<h2 id="results">Results</h2>
+<p>A random forest did best, with a typical error of about 90 megapascals. Always guessing the average steel is off by about 230. The neural network came second.</p>
+<p>The plain ingredient list worked better than 132 calculated chemical properties. Titanium and carbon mattered most.</p>
+<h2 id="try-it">Try it</h2>
+<p>The data downloads by itself the first time.</p>
+<button class="copy" type="button"><code>git clone https://github.com/mohammadrahim27/Steel-ML-Model.git</code></button>
+<button class="copy" type="button"><code>pip install -r requirements.txt</code></button>
+<button class="copy" type="button"><code>pip install -e .</code></button>
+<button class="copy" type="button"><code>python scripts/benchmark.py --quick</code></button>
+</main>
+<dialog id="search" aria-label="Search">
+  <input type="search" placeholder="Search" aria-label="Search this site" autocomplete="off">
+  <div></div>
+</dialog>
+<p id="said" role="status"></p>
+<script src="pages.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

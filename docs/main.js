@@ -1,80 +1,71 @@
-// Sections: show one at a time. The address keeps track (#work), so links and Back work.
-const sections = [...document.querySelectorAll('main section')];
-const links = [...document.querySelectorAll('nav a')];
+// Phones: the menu folds away behind a button
+const menu = document.getElementById('menu');
+const pages = document.getElementById('pages');
+function fold(shut) { pages.classList.toggle('shut', shut); menu.setAttribute('aria-expanded', !shut); }
+fold(true);
+menu.addEventListener('click', () => fold(!pages.classList.contains('shut')));
+pages.addEventListener('click', e => { if (e.target.closest('a')) fold(true); });
 
-function show(move) {
-  const current = sections.find(s => '#' + s.id === location.hash) || sections[0];
-  for (const s of sections) s.classList.toggle('on', s === current);
-  for (const a of links) {
-    if (a.hash === '#' + current.id) a.setAttribute('aria-current', 'true');
-    else a.removeAttribute('aria-current');
-  }
-  if (move) scrollTo(0, 0);
+// Boxes that copy their text when pressed
+const said = document.getElementById('said');
+for (const box of document.querySelectorAll('.copy')) {
+  const text = box.querySelector('code').textContent;
+  box.title = 'Copy';
+  box.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(text); }
+    catch { getSelection().selectAllChildren(box.querySelector('code')); return; }
+    box.classList.add('done');
+    said.textContent = 'Copied';
+    setTimeout(() => { box.classList.remove('done'); said.textContent = ''; }, 1500);
+  });
 }
-for (const a of links) a.addEventListener('click', event => {
-  if (event.metaKey || event.ctrlKey || event.shiftKey) return;
-  event.preventDefault();
-  if (location.hash !== a.hash) try { history.pushState(null, '', a.hash); } catch { location.hash = a.hash; }
-  show(true);
+
+// Menu: darken the section being read
+const headings = [...document.querySelectorAll('h2[id]')];
+function mark() {
+  const atEnd = scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+  const now = atEnd ? headings.at(-1) : headings.filter(h => h.getBoundingClientRect().top < 140).at(-1);
+  for (const a of document.querySelectorAll('aside div a')) a.classList.toggle('now', !!now && a.hash === '#' + now.id);
+}
+addEventListener('scroll', mark, { passive: true });
+mark();
+
+// Search: Ctrl K or Cmd K, arrows to move, Enter to go
+const box = document.getElementById('search');
+const input = box.querySelector('input');
+const results = box.querySelector('div');
+let at = 0;
+
+function list() {
+  const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+  const hits = PAGES.filter(([page, section]) =>
+    words.length ? words.every(w => (page + ' ' + section).toLowerCase().includes(w)) : !section);
+  results.replaceChildren(...hits.map(([page, section, href]) => {
+    const a = document.createElement('a');
+    a.href = href;
+    a.textContent = section ? page + ' / ' + section : page;
+    a.addEventListener('click', () => box.close());
+    return a;
+  }));
+  if (!hits.length) results.append(Object.assign(document.createElement('p'), { textContent: 'Nothing matches. Try a project name.' }));
+  pick(0);
+}
+function pick(n) {
+  const links = [...results.querySelectorAll('a')];
+  at = links.length ? (n + links.length) % links.length : 0;
+  links.forEach((a, i) => a.classList.toggle('on', i === at));
+  links[at]?.scrollIntoView({ block: 'nearest' });
+}
+function open() { input.value = ''; list(); if (!box.open) box.showModal(); input.focus(); }
+
+document.getElementById('find').addEventListener('click', open);
+if (/Mac|iPhone|iPad/.test(navigator.platform)) document.querySelector('kbd').textContent = '⌘ K';
+input.addEventListener('input', list);
+input.addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); pick(at + (e.key === 'ArrowDown' ? 1 : -1)); }
+  if (e.key === 'Enter') { e.preventDefault(); results.querySelectorAll('a')[at]?.click(); }
 });
-addEventListener('popstate', () => show(true));
-addEventListener('hashchange', () => show(true));
-show(false);
-
-// Light and dark
-const root = document.documentElement;
-document.getElementById('theme').addEventListener('click', () => {
-  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-  try { localStorage.setItem('theme', root.dataset.theme); } catch {}
-  draw(performance.now());
+box.addEventListener('click', e => { if (e.target === box) box.close(); });
+addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); open(); }
 });
-
-// Background: thin lines of air that bend around the pointer, like flow around a wing.
-const canvas = document.getElementById('air');
-const pen = canvas.getContext('2d');
-const still = matchMedia('(prefers-reduced-motion: reduce)');
-const target = { x: 0, y: 0 }, body = { x: 0, y: 0 };
-let width = 0, height = 0;
-
-function size() {
-  const sharp = Math.min(devicePixelRatio || 1, 2);
-  width = innerWidth; height = innerHeight;
-  canvas.width = width * sharp; canvas.height = height * sharp;
-  pen.setTransform(sharp, 0, 0, sharp, 0, 0);
-  if (!body.x) { body.x = target.x = width * .3; body.y = target.y = height * .7; }
-  draw(performance.now());
-}
-
-function draw(now) {
-  const t = now / 9000, reach = Math.min(170, width * .22);
-  pen.clearRect(0, 0, width, height);
-  pen.lineWidth = 1;
-  pen.strokeStyle = `rgba(${getComputedStyle(root).getPropertyValue('--air')}, .075)`;
-  for (let y0 = -20; y0 < height + 40; y0 += 46) {
-    pen.beginPath();
-    for (let x = 0; x <= width + 16; x += 16) {
-      const wave = Math.sin(x / 310 + t + y0 / 260) * 13 + Math.sin(x / 130 - t * 1.7 + y0 / 90) * 4;
-      const dx = (x - body.x) / reach, dy = (y0 - body.y) / reach;
-      const push = Math.sign(dy || 1) * 62 * Math.exp(-dx * dx - Math.abs(dy) * 1.3);
-      pen.lineTo(x, y0 + wave + push);
-    }
-    pen.stroke();
-  }
-}
-
-let last = 0;
-function frame(now) {
-  if (still.matches) return;
-  if (now - last > 30) {
-    last = now;
-    body.x += (target.x - body.x) * .06;
-    body.y += (target.y - body.y) * .06;
-    draw(now);
-  }
-  requestAnimationFrame(frame);
-}
-addEventListener('pointermove', e => { target.x = e.clientX; target.y = e.clientY; });
-addEventListener('resize', size);
-still.addEventListener('change', () => requestAnimationFrame(frame));
-size();
-requestAnimationFrame(frame);

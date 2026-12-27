@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>verifystack | Mohammad Rahim</title>
+  <meta name="description" content="Several AI models often share one small computer, and there isn't always time for all of them. This decides which can wait, and checks that a faster version of a model still gives the right answers. The code is on GitHub, in Python, Rust, C++ and ARM assembly.">
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html" aria-label="Mohammad Rahim, home"><img src="icon.svg" alt="" width="28" height="28"></a>
+  <nav aria-label="Top">
+    <button id="menu" type="button" aria-expanded="false" aria-controls="pages">Menu</button>
+    <button id="find" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Search <kbd>Ctrl K</kbd></button>
+    <a class="boxed" href="index.html">Home</a>
+    <a class="wide" href="https://mach5ai.netlify.app">Mach5</a>
+    <a class="wide" href="https://github.com/mohammadrahim27">GitHub</a>
+    <a class="solid" href="https://www.linkedin.com/in/mohammad-rahim-459752245/">LinkedIn</a>
+  </nav>
+</header>
+<aside id="pages">
+<nav aria-label="Pages">
+<p>About</p>
+<a href="index.html">Overview</a>
+<a href="education.html">Education and skills</a>
+<p>Projects</p>
+<a href="ml-compiler.html">ML compiler</a>
+<a href="verifystack.html" aria-current="page">verifystack</a>
+<div>
+<a href="#install">Install</a>
+<a href="#try-it">Try it</a>
+<a href="#status">Status</a>
+</div>
+<a href="asteroid-orbit.html">Asteroid orbit</a>
+<a href="steel-strength.html">Steel strength</a>
+<a href="dna-stress.html">DNA and stress</a>
+<p>Links</p>
+<a href="https://github.com/mohammadrahim27">GitHub</a>
+<a href="https://www.linkedin.com/in/mohammad-rahim-459752245/">LinkedIn</a>
+<a href="https://mach5ai.netlify.app">Mach5</a>
+</nav>
+</aside>
+<main>
+<h1>verifystack</h1>
+<p class="intro">Several AI models often share one small computer, and there isn't always time for all of them. This decides which can wait, and checks that a faster version of a model still gives the right answers. The code is <a href="https://github.com/mohammadrahim27/verifystack">on GitHub</a>, in Python, Rust, C++ and ARM assembly.</p>
+<h2 id="install">Install</h2>
+<p>Run this inside the folder you cloned.</p>
+<button class="copy" type="button"><code>git clone https://github.com/mohammadrahim27/verifystack.git</code></button>
+<button class="copy" type="button"><code>pip install -e &quot;.[cpu]&quot;</code></button>
+<h2 id="try-it">Try it</h2>
+<p>The demo builds a sample model, times it on your computer, and looks for the fastest settings that stay correct and finish within 8 milliseconds.</p>
+<button class="copy" type="button"><code>verifystack demo --budget-ms 8</code></button>
+<h2 id="status">Status</h2>
+<p>It runs on ordinary computers today. Next is the NVIDIA Jetson, the kind of small computer a drone would carry, where it hasn't been tested yet.</p>
+</main>
+<dialog id="search" aria-label="Search">
+  <input type="search" placeholder="Search" aria-label="Search this site" autocomplete="off">
+  <div></div>
+</dialog>
+<p id="said" role="status"></p>
+<script src="pages.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

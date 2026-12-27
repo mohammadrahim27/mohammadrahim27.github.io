@@ -4,183 +4,79 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mohammad Rahim</title>
-  <meta name="description" content="Mohammad Rahim studies computer science and physics at the University of Virginia and builds software for drones, robots and lab instruments.">
-  <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="description" content="I'm Mo. I study computer science and physics at the University of Virginia. Most of what I do is software that has to work with hardware: moving a stage inside a lab instrument, giving a drone computer vision, getting a model to fit on a small computer. That last one turned into Mach5, a company I started.">
+  <link rel="icon" href="icon.svg">
   <link rel="stylesheet" href="styles.css">
-  <script src="theme.js"></script>
 </head>
 <body>
-  <canvas id="air" aria-hidden="true"></canvas>
-
-  <header>
-    <h1>Mohammad Rahim</h1>
-    <nav aria-label="Sections">
-      <a href="#about">About</a>
-      <a href="#education">Education</a>
-      <a href="#work">Work</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <div class="icons">
-      <a href="https://github.com/mohammadrahim27" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /><path d="M9 18c-4.51 2-5-2-7-2" /></svg></a>
-      <a href="https://www.linkedin.com/in/mohammad-rahim-459752245/" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect width="4" height="12" x="2" y="9" /><circle cx="4" cy="4" r="2" /></svg></a>
-      <button id="theme" type="button" aria-label="Switch between light and dark"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></svg></button>
-    </div>
-  </header>
-
-  <main>
-    <section id="about">
-      <h2>About</h2>
-      <div class="body">
-        <p>I'm Mo. I study computer science and physics at the University of Virginia, with minors in materials science and applied math.</p>
-        <p>Most of what I do is software that has to work with hardware: moving a stage inside a lab instrument, giving a drone computer vision, getting a model to fit on a small computer.</p>
-        <p>That last one turned into Mach5, a company I started to make AI run fast on drones and robots.</p>
-      </div>
-    </section>
-
-    <section id="education">
-      <h2>Education</h2>
-      <article>
-        <h3>University of Virginia</h3>
-        <div class="body">
-          <p class="role">BS Computer Science and BA Physics</p>
-          <p>Minors in Materials Science and Engineering and in Applied Mathematics. I'm in my second year.</p>
-          <div class="points">
-          <p><b>Coursework:</b> data structures and algorithms, discrete math, linear algebra, differential equations, multivariable calculus, materials science</p>
-          <p><b>Clubs:</b> Autonomous Drone Society, ML@UVA, Builders@UVA</p>
-          </div>
-        </div>
-      </article>
-      <article>
-        <h3>Summer Science Program</h3>
-        <div class="body">
-          <p class="role">Astrophysics</p>
-          <p>I measured an asteroid's position in telescope images and worked out its orbit. The result was submitted to the Minor Planet Center, which keeps the world's asteroid records.</p>
-        </div>
-      </article>
-    </section>
-
-    <section id="work">
-      <h2>Work</h2>
-      <article>
-        <h3>Mach5</h3>
-        <div class="body">
-          <p class="role">Founder</p>
-          <p>Drones and robots carry small computers on small batteries, and they often can't wait on a server. I started Mach5 to make AI models run fast on those computers. It begins with software, and the plan is to design our own boards later.</p>
-          <p><a href="https://mach5ai.netlify.app">Website</a></p>
-        </div>
-      </article>
-      <article>
-        <h3>Laser Thermal</h3>
-        <div class="body">
-          <p class="role">Undergraduate research</p>
-          <p>Laser Thermal makes instruments that use lasers to measure how well a material carries heat. I designed the motion stage, both the hardware and its code, and I help build the software that runs the measurement.</p>
-        </div>
-      </article>
-      <article>
-        <h3>ML@UVA</h3>
-        <div class="body">
-          <p class="role">Machine learning engineer, since August 2026</p>
-          <p>I work on a project about energy use in university buildings, training models to spot unusual readings and to forecast what a building will need.</p>
-        </div>
-      </article>
-      <article>
-        <h3>Autonomous Drone Society</h3>
-        <div class="body">
-          <p class="role">Founder</p>
-          <p>A UVA club that builds its own quadcopters. Aerospace students work on how they fly, and my team works on what their cameras can understand.</p>
-        </div>
-      </article>
-      <article>
-        <h3>Keck Center, UVA Biology</h3>
-        <div class="body">
-          <p class="role">Computational research, summer 2023</p>
-          <p>I wrote Python to study how bacteria respond to stress. The DNA model under Projects came out of that summer.</p>
-        </div>
-      </article>
-    </section>
-
-    <section id="projects">
-      <h2>Projects</h2>
-      <article>
-        <h3>ML compiler</h3>
-        <div class="body">
-          <p class="role">Python, C, ONNX</p>
-          <div class="points">
-          <p>Takes a trained neural network and writes a C program that runs it, with no machine learning library needed afterward.</p>
-          <p>Gave the same answers as ONNX Runtime, Microsoft's engine for running models, on all 10,000 images in a handwritten digit test.</p>
-          <p>On that small model it was about twice as fast on one core. On MobileNetV2, a much larger one, ONNX Runtime is still ahead.</p>
-          </div>
-          <p><a href="https://github.com/mohammadrahim27/Drone-">Code</a></p>
-        </div>
-      </article>
-      <article>
-        <h3>verifystack</h3>
-        <div class="body">
-          <p class="role">Python, Rust, C++, ARM assembly</p>
-          <div class="points">
-          <p>Decides which AI model can wait when several share one small computer and there isn't time for all of them.</p>
-          <p>Checks that a faster version of a model still gives the right answers.</p>
-          </div>
-          <p><a href="https://github.com/mohammadrahim27/verifystack">Code</a></p>
-        </div>
-      </article>
-      <article>
-        <h3>Asteroid orbit</h3>
-        <div class="body">
-          <p class="role">Python</p>
-          <div class="points">
-          <p>Goes from telescope images to a full orbit, using a method Gauss worked out in 1801.</p>
-          <p>Reruns the calculation over 500,000 times with small errors added, to see how far off the answer could be.</p>
-          </div>
-          <p><a href="https://github.com/mohammadrahim27/asteroid-orbit-determination">Code</a></p>
-        </div>
-      </article>
-      <article>
-        <h3>Steel strength</h3>
-        <div class="body">
-          <p class="role">Python, PyTorch, scikit-learn</p>
-          <div class="points">
-          <p>Predicts how much stress a steel can take before it stays bent, from its ingredients alone.</p>
-          <p>Compares three models on 312 alloys. A random forest did best.</p>
-          </div>
-          <p><a href="https://github.com/mohammadrahim27/Steel-ML-Model">Code</a></p>
-        </div>
-      </article>
-      <article>
-        <h3>DNA and stress</h3>
-        <div class="body">
-          <p class="role">Python, PyTorch</p>
-          <div class="points">
-          <p>A small transformer that reads DNA six letters at a time and guesses what kind of stress a bacterium is under.</p>
-          <p>Trained only on made-up sequences so far, so it says nothing about real bacteria yet.</p>
-          </div>
-          <p><a href="https://github.com/mohammadrahim27/dna-stress-transformer">Code</a></p>
-        </div>
-      </article>
-      <article>
-        <h3>Technical skills</h3>
-        <div class="body">
-          <div class="points">
-          <p><b>Languages:</b> Python, C++, Java, MATLAB</p>
-          <p><b>Libraries:</b> PyTorch, scikit-learn, NumPy, ONNX Runtime</p>
-          <p><b>Hardware:</b> NVIDIA Jetson, Raspberry Pi Pico, Pixhawk</p>
-          </div>
-        </div>
-      </article>
-    </section>
-
-    <section id="contact">
-      <h2>Contact</h2>
-      <dl class="body">
-        <dt>Social</dt>
-        <dd><a href="https://github.com/mohammadrahim27">GitHub</a> <a href="https://www.linkedin.com/in/mohammad-rahim-459752245/">LinkedIn</a></dd>
-        <dt>Location</dt>
-        <dd>Charlottesville, VA</dd>
-      </dl>
-    </section>
-  </main>
-
-  <script src="main.js"></script>
+<header>
+  <a class="logo" href="index.html" aria-label="Mohammad Rahim, home"><img src="icon.svg" alt="" width="28" height="28"></a>
+  <nav aria-label="Top">
+    <button id="menu" type="button" aria-expanded="false" aria-controls="pages">Menu</button>
+    <button id="find" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Search <kbd>Ctrl K</kbd></button>
+    <a class="boxed" href="index.html">Home</a>
+    <a class="wide" href="https://mach5ai.netlify.app">Mach5</a>
+    <a class="wide" href="https://github.com/mohammadrahim27">GitHub</a>
+    <a class="solid" href="https://www.linkedin.com/in/mohammad-rahim-459752245/">LinkedIn</a>
+  </nav>
+</header>
+<aside id="pages">
+<nav aria-label="Pages">
+<p>About</p>
+<a href="index.html" aria-current="page">Overview</a>
+<div>
+<a href="#mach5">Mach5</a>
+<a href="#laser-thermal">Laser Thermal</a>
+<a href="#ml-uva">ML@UVA</a>
+<a href="#autonomous-drone-society">Autonomous Drone Society</a>
+<a href="#keck-center">Keck Center</a>
+<a href="#contact">Contact</a>
+</div>
+<a href="education.html">Education and skills</a>
+<p>Projects</p>
+<a href="ml-compiler.html">ML compiler</a>
+<a href="verifystack.html">verifystack</a>
+<a href="asteroid-orbit.html">Asteroid orbit</a>
+<a href="steel-strength.html">Steel strength</a>
+<a href="dna-stress.html">DNA and stress</a>
+<p>Links</p>
+<a href="https://github.com/mohammadrahim27">GitHub</a>
+<a href="https://www.linkedin.com/in/mohammad-rahim-459752245/">LinkedIn</a>
+<a href="https://mach5ai.netlify.app">Mach5</a>
+</nav>
+</aside>
+<main>
+<h1>Mohammad Rahim</h1>
+<p class="intro">I'm Mo. I study computer science and physics at the University of Virginia. Most of what I do is software that has to work with hardware: moving a stage inside a lab instrument, giving a drone computer vision, getting a model to fit on a small computer. That last one turned into <a href="https://mach5ai.netlify.app">Mach5</a>, a company I started.</p>
+<h2 id="mach5">Mach5</h2>
+<p>Drones and robots carry small computers on small batteries, and they often can't wait on a server. I started Mach5 to make AI models run fast on those computers. It begins with software, and the plan is to design our own boards later.</p>
+<button class="copy" type="button"><code>https://mach5ai.netlify.app</code></button>
+<h2 id="laser-thermal">Laser Thermal</h2>
+<p>Laser Thermal makes instruments that use lasers to measure how well a material carries heat. As an undergraduate researcher I designed the motion stage, both the hardware and its code, and I help build the software that runs the measurement.</p>
+<h2 id="ml-uva">ML@UVA</h2>
+<p>Since August 2026 I've worked on a project about energy use in university buildings, training models to spot unusual readings and to forecast what a building will need.</p>
+<h2 id="autonomous-drone-society">Autonomous Drone Society</h2>
+<p>I founded this UVA club, which builds its own quadcopters. Aerospace students work on how they fly, and my team works on what their cameras can understand.</p>
+<h2 id="keck-center">Keck Center</h2>
+<p>In summer 2023 I wrote Python for UVA's biology department to study how bacteria respond to stress. The <a href="dna-stress.html">DNA and stress</a> project came out of that summer.</p>
+<h2 id="contact">Contact</h2>
+<p>If you work on drones or robots and something runs too slowly on them, I'd like to hear about it. LinkedIn is the best way to reach me.</p>
+<button class="copy" type="button"><code>https://www.linkedin.com/in/mohammad-rahim-459752245/</code></button>
+<div class="cards">
+<a href="education.html"><b>Education and skills</b>What I study at UVA, and the tools I use.</a>
+<a href="ml-compiler.html"><b>ML compiler</b>Turns a trained neural network into a C program.</a>
+<a href="verifystack.html"><b>verifystack</b>Keeps AI models fast, on time and correct on small computers.</a>
+<a href="asteroid-orbit.html"><b>Asteroid orbit</b>Works out an asteroid's path from telescope images.</a>
+<a href="steel-strength.html"><b>Steel strength</b>Predicts how strong a steel is from its ingredients.</a>
+<a href="dna-stress.html"><b>DNA and stress</b>Reads bacterial DNA and guesses what it is up against.</a>
+</div>
+</main>
+<dialog id="search" aria-label="Search">
+  <input type="search" placeholder="Search" aria-label="Search this site" autocomplete="off">
+  <div></div>
+</dialog>
+<p id="said" role="status"></p>
+<script src="pages.js"></script>
+<script src="main.js"></script>
 </body>
 </html>

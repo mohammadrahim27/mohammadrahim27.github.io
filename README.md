@@ -1,26 +1,20 @@
 # Mohammad Rahim
 
-My personal website. HTML, CSS and JavaScript with no libraries, put together by a small Java program.
+My personal website, made with HTML, CSS and JavaScript. A small Java program turns the text into pages.
 
 | Where | What |
 |---|---|
-| `content/` | The text for Education, Work and Projects. Edit these to add or change entries |
-| `src/index.html` | The page, including About and Contact |
-| `src/styles.css`, `src/main.js`, `src/theme.js` | Design, section switching, background, light and dark |
-| `Build.java` | Builds the finished site into `docs/` |
+| `content/menu.txt` | The menu, and the cards on the front page |
+| `content/*.md` | The text of each page |
+| `src/` | Page layout, design and scripts |
+| `Build.java` | Puts it together in `docs/`, which is the finished site |
 
-## Build it
+## Change something
 
-Needs Java 17 or newer.
+Edit a file in `content/`, then run this with Java 17 or newer and open `docs/index.html`:
 
 ```bash
-java Build.java --serve     # build, then open http://localhost:8000
+java Build.java
 ```
 
-## Put it online
-
-On GitHub: **Settings > Pages > Deploy from a branch > `main`, folder `/docs`**.
-
-## Credits
-
-Font: Inter, under the SIL Open Font License (in `src/fonts`). Icons: Lucide, ISC license.
+On GitHub the site comes from **Settings > Pages > Deploy from a branch > `main`, folder `/docs`**.

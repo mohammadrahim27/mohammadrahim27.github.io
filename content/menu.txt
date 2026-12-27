@@ -1,0 +1,19 @@
+# The menu. A line ending in ":" starts a group.
+# Pages:  file name | title | short description for the card on the front page
+# Links:  https://address | title
+
+About:
+index | Overview
+education | Education and skills | What I study at UVA, and the tools I use.
+
+Projects:
+ml-compiler | ML compiler | Turns a trained neural network into a C program.
+verifystack | verifystack | Keeps AI models fast, on time and correct on small computers.
+asteroid-orbit | Asteroid orbit | Works out an asteroid's path from telescope images.
+steel-strength | Steel strength | Predicts how strong a steel is from its ingredients.
+dna-stress | DNA and stress | Reads bacterial DNA and guesses what it is up against.
+
+Links:
+https://github.com/mohammadrahim27 | GitHub
+https://www.linkedin.com/in/mohammad-rahim-459752245/ | LinkedIn
+https://mach5ai.netlify.app | Mach5

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Asteroid orbit | Mohammad Rahim</title>
+  <meta name="description" content="Three telescope observations are enough to work out where an asteroid is going. This does the whole calculation in Python, from the raw images to the finished orbit. It grew out of my research at the Summer Science Program, and the code is on GitHub.">
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html" aria-label="Mohammad Rahim, home"><img src="icon.svg" alt="" width="28" height="28"></a>
+  <nav aria-label="Top">
+    <button id="menu" type="button" aria-expanded="false" aria-controls="pages">Menu</button>
+    <button id="find" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Search <kbd>Ctrl K</kbd></button>
+    <a class="boxed" href="index.html">Home</a>
+    <a class="wide" href="https://mach5ai.netlify.app">Mach5</a>
+    <a class="wide" href="https://github.com/mohammadrahim27">GitHub</a>
+    <a class="solid" href="https://www.linkedin.com/in/mohammad-rahim-459752245/">LinkedIn</a>
+  </nav>
+</header>
+<aside id="pages">
+<nav aria-label="Pages">
+<p>About</p>
+<a href="index.html">Overview</a>
+<a href="education.html">Education and skills</a>
+<p>Projects</p>
+<a href="ml-compiler.html">ML compiler</a>
+<a href="verifystack.html">verifystack</a>
+<a href="asteroid-orbit.html" aria-current="page">Asteroid orbit</a>
+<div>
+<a href="#how-it-works">How it works</a>
+<a href="#result">Result</a>
+<a href="#try-it">Try it</a>
+</div>
+<a href="steel-strength.html">Steel strength</a>
+<a href="dna-stress.html">DNA and stress</a>
+<p>Links</p>
+<a href="https://github.com/mohammadrahim27">GitHub</a>
+<a href="https://www.linkedin.com/in/mohammad-rahim-459752245/">LinkedIn</a>
+<a href="https://mach5ai.netlify.app">Mach5</a>
+</nav>
+</aside>
+<main>
+<h1>Asteroid orbit</h1>
+<p class="intro">Three telescope observations are enough to work out where an asteroid is going. This does the whole calculation in Python, from the raw images to the finished orbit. It grew out of my research at the Summer Science Program, and the code is <a href="https://github.com/mohammadrahim27/asteroid-orbit-determination">on GitHub</a>.</p>
+<h2 id="how-it-works">How it works</h2>
+<p>It finds the asteroid's position in each image, then uses the method of Gauss to turn three positions into an orbit. To see how far off the answer could be, it repeats the calculation over 500,000 times with small errors added.</p>
+<h2 id="result">Result</h2>
+<p>The asteroid is in the main belt, about 2.5 times as far from the Sun as Earth is, on a tilted, slightly stretched path.</p>
+<h2 id="try-it">Try it</h2>
+<p>The demo works right away, with no telescope data needed.</p>
+<button class="copy" type="button"><code>git clone https://github.com/mohammadrahim27/asteroid-orbit-determination.git</code></button>
+<button class="copy" type="button"><code>pip install -r requirements.txt</code></button>
+<button class="copy" type="button"><code>python scripts/demo.py</code></button>
+</main>
+<dialog id="search" aria-label="Search">
+  <input type="search" placeholder="Search" aria-label="Search this site" autocomplete="off">
+  <div></div>
+</dialog>
+<p id="said" role="status"></p>
+<script src="pages.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

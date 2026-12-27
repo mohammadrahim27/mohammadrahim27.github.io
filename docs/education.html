@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Education and skills | Mohammad Rahim</title>
+  <meta name="description" content="I'm in my second year at the University of Virginia, in Charlottesville.">
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html" aria-label="Mohammad Rahim, home"><img src="icon.svg" alt="" width="28" height="28"></a>
+  <nav aria-label="Top">
+    <button id="menu" type="button" aria-expanded="false" aria-controls="pages">Menu</button>
+    <button id="find" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Search <kbd>Ctrl K</kbd></button>
+    <a class="boxed" href="index.html">Home</a>
+    <a class="wide" href="https://mach5ai.netlify.app">Mach5</a>
+    <a class="wide" href="https://github.com/mohammadrahim27">GitHub</a>
+    <a class="solid" href="https://www.linkedin.com/in/mohammad-rahim-459752245/">LinkedIn</a>
+  </nav>
+</header>
+<aside id="pages">
+<nav aria-label="Pages">
+<p>About</p>
+<a href="index.html">Overview</a>
+<a href="education.html" aria-current="page">Education and skills</a>
+<div>
+<a href="#university-of-virginia">University of Virginia</a>
+<a href="#coursework">Coursework</a>
+<a href="#summer-science-program">Summer Science Program</a>
+<a href="#skills">Skills</a>
+</div>
+<p>Projects</p>
+<a href="ml-compiler.html">ML compiler</a>
+<a href="verifystack.html">verifystack</a>
+<a href="asteroid-orbit.html">Asteroid orbit</a>
+<a href="steel-strength.html">Steel strength</a>
+<a href="dna-stress.html">DNA and stress</a>
+<p>Links</p>
+<a href="https://github.com/mohammadrahim27">GitHub</a>
+<a href="https://www.linkedin.com/in/mohammad-rahim-459752245/">LinkedIn</a>
+<a href="https://mach5ai.netlify.app">Mach5</a>
+</nav>
+</aside>
+<main>
+<h1>Education and skills</h1>
+<p class="intro">I'm in my second year at the University of Virginia, in Charlottesville.</p>
+<h2 id="university-of-virginia">University of Virginia</h2>
+<p>BS in Computer Science and BA in Physics, with minors in Materials Science and Engineering and in Applied Mathematics.</p>
+<h2 id="coursework">Coursework</h2>
+<p>Data structures and algorithms, discrete math, linear algebra, differential equations, multivariable calculus and materials science.</p>
+<h2 id="summer-science-program">Summer Science Program</h2>
+<p>At this astrophysics program I worked out an asteroid's orbit from telescope images. The result was submitted to the Minor Planet Center, which keeps the world's asteroid records. The code is under <a href="asteroid-orbit.html">Asteroid orbit</a>.</p>
+<h2 id="skills">Skills</h2>
+<p>Languages: <code>Python</code> <code>C++</code> <code>Java</code> <code>MATLAB</code></p>
+<p>Libraries: <code>PyTorch</code> <code>scikit-learn</code> <code>NumPy</code> <code>ONNX Runtime</code></p>
+<p>Hardware: <code>NVIDIA Jetson</code> <code>Raspberry Pi Pico</code> <code>Pixhawk</code></p>
+</main>
+<dialog id="search" aria-label="Search">
+  <input type="search" placeholder="Search" aria-label="Search this site" autocomplete="off">
+  <div></div>
+</dialog>
+<p id="said" role="status"></p>
+<script src="pages.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

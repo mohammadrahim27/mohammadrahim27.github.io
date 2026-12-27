@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ML compiler | Mohammad Rahim</title>
+  <meta name="description" content="A compiler, written in Python, that takes a trained neural network and writes a C program that runs it. The finished program needs no machine learning library. The code is on GitHub.">
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html" aria-label="Mohammad Rahim, home"><img src="icon.svg" alt="" width="28" height="28"></a>
+  <nav aria-label="Top">
+    <button id="menu" type="button" aria-expanded="false" aria-controls="pages">Menu</button>
+    <button id="find" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Search <kbd>Ctrl K</kbd></button>
+    <a class="boxed" href="index.html">Home</a>
+    <a class="wide" href="https://mach5ai.netlify.app">Mach5</a>
+    <a class="wide" href="https://github.com/mohammadrahim27">GitHub</a>
+    <a class="solid" href="https://www.linkedin.com/in/mohammad-rahim-459752245/">LinkedIn</a>
+  </nav>
+</header>
+<aside id="pages">
+<nav aria-label="Pages">
+<p>About</p>
+<a href="index.html">Overview</a>
+<a href="education.html">Education and skills</a>
+<p>Projects</p>
+<a href="ml-compiler.html" aria-current="page">ML compiler</a>
+<div>
+<a href="#how-it-works">How it works</a>
+<a href="#results">Results</a>
+<a href="#get-the-code">Get the code</a>
+</div>
+<a href="verifystack.html">verifystack</a>
+<a href="asteroid-orbit.html">Asteroid orbit</a>
+<a href="steel-strength.html">Steel strength</a>
+<a href="dna-stress.html">DNA and stress</a>
+<p>Links</p>
+<a href="https://github.com/mohammadrahim27">GitHub</a>
+<a href="https://www.linkedin.com/in/mohammad-rahim-459752245/">LinkedIn</a>
+<a href="https://mach5ai.netlify.app">Mach5</a>
+</nav>
+</aside>
+<main>
+<h1>ML compiler</h1>
+<p class="intro">A compiler, written in Python, that takes a trained neural network and writes a C program that runs it. The finished program needs no machine learning library. The code is <a href="https://github.com/mohammadrahim27/Drone-">on GitHub</a>.</p>
+<h2 id="how-it-works">How it works</h2>
+<p>It reads a model saved in the <code>ONNX</code> format, merges steps that can run together, plans where each piece of memory goes, and writes C tuned to the processor it will run on.</p>
+<h2 id="results">Results</h2>
+<p>On a small network that reads handwritten digits, it gave the same answers as ONNX Runtime, Microsoft's engine for running models, on all 10,000 test images. It took 11.8 microseconds per image on one core, against 22.4.</p>
+<p>MobileNetV2 is a much larger network, and there ONNX Runtime is still ahead on one core: 6.6 milliseconds against 11.8.</p>
+<h2 id="get-the-code">Get the code</h2>
+<p>The compiler is in the <code>compiler</code> folder.</p>
+<button class="copy" type="button"><code>git clone https://github.com/mohammadrahim27/Drone-.git</code></button>
+</main>
+<dialog id="search" aria-label="Search">
+  <input type="search" placeholder="Search" aria-label="Search this site" autocomplete="off">
+  <div></div>
+</dialog>
+<p id="said" role="status"></p>
+<script src="pages.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
