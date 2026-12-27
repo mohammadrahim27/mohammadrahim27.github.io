@@ -1,0 +1,20 @@
+title: Mach5
+role: Founder
+text: Drones and robots carry small computers on small batteries, and they often can't wait on a server. I started Mach5 to make AI models run fast on those computers. It begins with software, and the plan is to design our own boards later.
+link: Website | https://mach5ai.netlify.app
+
+title: Laser Thermal
+role: Undergraduate research
+text: Laser Thermal makes instruments that use lasers to measure how well a material carries heat. I designed the motion stage, both the hardware and its code, and I help build the software that runs the measurement.
+
+title: ML@UVA
+role: Machine learning engineer, since August 2026
+text: I work on a project about energy use in university buildings, training models to spot unusual readings and to forecast what a building will need.
+
+title: Autonomous Drone Society
+role: Founder
+text: A UVA club that builds its own quadcopters. Aerospace students work on how they fly, and my team works on what their cameras can understand.
+
+title: Keck Center, UVA Biology
+role: Computational research, summer 2023
+text: I wrote Python to study how bacteria respond to stress. The DNA model under Projects came out of that summer.

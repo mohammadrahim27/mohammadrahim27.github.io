@@ -1,0 +1,35 @@
+title: ML compiler
+role: Python, C, ONNX
+point: Takes a trained neural network and writes a C program that runs it, with no machine learning library needed afterward.
+point: Gave the same answers as ONNX Runtime, Microsoft's engine for running models, on all 10,000 images in a handwritten digit test.
+point: On that small model it was about twice as fast on one core. On MobileNetV2, a much larger one, ONNX Runtime is still ahead.
+link: Code | https://github.com/mohammadrahim27/Drone-
+
+title: verifystack
+role: Python, Rust, C++, ARM assembly
+point: Decides which AI model can wait when several share one small computer and there isn't time for all of them.
+point: Checks that a faster version of a model still gives the right answers.
+link: Code | https://github.com/mohammadrahim27/verifystack
+
+title: Asteroid orbit
+role: Python
+point: Goes from telescope images to a full orbit, using a method Gauss worked out in 1801.
+point: Reruns the calculation over 500,000 times with small errors added, to see how far off the answer could be.
+link: Code | https://github.com/mohammadrahim27/asteroid-orbit-determination
+
+title: Steel strength
+role: Python, PyTorch, scikit-learn
+point: Predicts how much stress a steel can take before it stays bent, from its ingredients alone.
+point: Compares three models on 312 alloys. A random forest did best.
+link: Code | https://github.com/mohammadrahim27/Steel-ML-Model
+
+title: DNA and stress
+role: Python, PyTorch
+point: A small transformer that reads DNA six letters at a time and guesses what kind of stress a bacterium is under.
+point: Trained only on made-up sequences so far, so it says nothing about real bacteria yet.
+link: Code | https://github.com/mohammadrahim27/dna-stress-transformer
+
+title: Technical skills
+point: Languages: Python, C++, Java, MATLAB
+point: Libraries: PyTorch, scikit-learn, NumPy, ONNX Runtime
+point: Hardware: NVIDIA Jetson, Raspberry Pi Pico, Pixhawk
